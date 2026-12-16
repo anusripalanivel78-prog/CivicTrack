@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import './ReportIssue.css'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || ''
+
 function ReportIssue() {
   const [formData, setFormData] = useState({
     title: '',
@@ -29,7 +31,7 @@ function ReportIssue() {
     setMessage('')
 
     try {
-      const response = await fetch('/api/issues', {
+      const response = await fetch(`${API_BASE_URL}/api/issues`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -62,7 +64,6 @@ function ReportIssue() {
 
   return (
     <div className="report-container">
-
       <div className="report-heading">
         <span>MAKE YOUR COMMUNITY BETTER</span>
         <h1>Report an Issue</h1>
@@ -70,7 +71,6 @@ function ReportIssue() {
       </div>
 
       <form className="report-form" onSubmit={handleSubmit}>
-
         <div className="form-group">
           <label>Issue Title *</label>
           <input
@@ -138,7 +138,6 @@ function ReportIssue() {
         >
           {loading ? 'Submitting...' : 'Submit Report →'}
         </button>
-
       </form>
     </div>
   )

@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import ReportIssue from './components/ReportIssue'
 import './App.css'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || ''
+
 function App() {
   const [showReportForm, setShowReportForm] = useState(false)
   const [showIssues, setShowIssues] = useState(false)
@@ -29,7 +31,7 @@ function App() {
   // Fetch dashboard statistics
   const fetchStats = async () => {
     try {
-      const response = await fetch('/api/issues/stats')
+      const response = await fetch(`${API_BASE_URL}/api/issues/stats`)
       const result = await response.json()
 
       if (!response.ok) {
@@ -55,7 +57,7 @@ function App() {
       setError('')
 
       try {
-        const response = await fetch('/api/issues')
+        const response = await fetch(`${API_BASE_URL}/api/issues`)
         const result = await response.json()
 
         if (!response.ok) {
@@ -79,7 +81,7 @@ function App() {
     setError('')
 
     try {
-      const response = await fetch(`/api/issues/${issueId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/issues/${issueId}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -119,7 +121,7 @@ function App() {
     setError('')
 
     try {
-      const response = await fetch(`/api/issues/${issueId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/issues/${issueId}`, {
         method: 'DELETE',
       })
 
@@ -136,12 +138,10 @@ function App() {
         throw new Error(message)
       }
 
-      // Remove the deleted issue from the screen
       setIssues((previousIssues) =>
         previousIssues.filter((issue) => issue._id !== issueId),
       )
 
-      // Refresh dashboard statistics
       await fetchStats()
     } catch (err) {
       setError(err.message)
