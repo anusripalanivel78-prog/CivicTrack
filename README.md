@@ -16,6 +16,18 @@ It provides a centralized platform to report issues such as road damage, streetl
 
 The system allows users to submit reports, view reported issues, search and filter complaints, update issue statuses, and delete reports.
 
+## Live Demo
+
+The CivicTrack application is deployed and publicly accessible.
+
+**Live Website:** https://civictrack-live.vercel.app/
+
+**Frontend:** Vercel
+
+**Backend:** Render
+
+**Database:** MongoDB Atlas
+
 
 
 \## Features
@@ -305,6 +317,73 @@ npm run build
 
 
 \## Developer
+
+## Application Screenshots
+
+### 1. Home Page
+![CivicTrack Home Page](screenshots/homepage.png)
+
+### 2. Report Issue
+![CivicTrack Report Issue](screenshots/report-issue.png)
+
+### 3. Explore Issues
+![CivicTrack Explore Issues](screenshots/explore-issues.png)
+
+## Code0-Assisted Development Activities
+
+Code0 was used as an AI-assisted development tool during the development of CivicTrack. The following activities were completed with Code0 assistance and independently verified.
+
+### Activity 1: Backend Architecture and Database Setup
+
+**Code0 Assistance:**
+Code0 was used to establish the backend structure using Node.js, Express.js, MongoDB, and Mongoose. It helped create the database configuration, Issue model, server setup, health-check endpoint, and error-handling middleware.
+
+**Files Involved:**
+- `server/src/config/db.js`
+- `server/src/models/Issue.js`
+- `server/src/middleware/errorMiddleware.js`
+- `server/src/server.js`
+
+**Independent Verification:**
+- Installed backend dependencies.
+- Ran the backend validation/check command successfully.
+- Started the backend server locally.
+- Verified the health endpoint and confirmed that MongoDB was connected.
+
+### Activity 2: Issue Management API Development
+
+**Code0 Assistance:**
+Code0 helped implement REST API functionality for creating, retrieving, updating, and deleting infrastructure issue reports. It also assisted with issue status management and dashboard statistics.
+
+**Files Involved:**
+- `server/src/controllers/issueController.js`
+- `server/src/routes/issueRoutes.js`
+- `server/src/routes/dashboardRoutes.js`
+
+**Independent Verification:**
+- Tested issue creation and retrieval.
+- Verified that submitted issues were stored in MongoDB.
+- Checked issue updates and deletion functionality.
+- Confirmed that the frontend could retrieve and display submitted issues.
+
+### Activity 3: Backend API Testing and Error Handling
+
+**Code0 Assistance:**
+Code0 assisted in preparing backend API tests and implementing error-handling functionality to improve API reliability.
+
+**Files Involved:**
+- `server/src/middleware/errorMiddleware.js`
+- `server/test/`
+
+**Independent Verification:**
+- Executed the backend API test suite.
+- Verified that all 5 focused API tests passed with 0 failures.
+- Checked the health endpoint in the browser.
+- Verified the deployed application by submitting an issue and confirming that it appeared in the Explore Issues section.
+
+**Conclusion:**
+
+Code0 assisted with backend development and testing. The generated implementation was independently reviewed, executed, and verified during local development and live deployment.
 
 
 
